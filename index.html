@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semula — preloved fashion & upcycling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F3EBDD;--paper:#FBF7EF;--sand:#E4D5BC;--tan:#B89B78;--cocoa:#4A3226;--brick:#A3281E;--brick-d:#82201A;--line:#d9c9ae;--ok:#4d6b3a;
+--f1:'Fraunces',Georgia,serif;--f2:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 var(--f2);background:var(--cream);color:var(--cocoa);min-height:100vh}
+h1,h2,h3{font-family:var(--f1);line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{background:var(--brick);color:#fff;position:sticky;top:0;z-index:20}
+.top{display:flex;gap:14px;align-items:center;padding:12px 0;flex-wrap:wrap}
+.logo{font:700 26px var(--f1);cursor:pointer;letter-spacing:-.5px}
+.search{flex:1;min-width:200px;display:flex;background:#fff;border-radius:3px;overflow:hidden}
+.search input{flex:1;border:0;padding:10px 12px;outline:0;background:none}
+.search button{background:var(--cocoa);color:#fff;border:0;padding:0 18px;cursor:pointer}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#fff;padding:8px 10px;cursor:pointer;border-radius:3px;font-weight:500}
+nav button:hover,nav button.on{background:rgba(255,255,255,.18)}
+.btn{background:var(--brick);color:#fff;border:0;padding:10px 18px;border-radius:3px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--brick-d)}
+.btn.alt{background:none;border:1.5px solid var(--cocoa);color:var(--cocoa)}
+.btn.alt:hover{background:var(--cocoa);color:#fff}
+.btn.sm{padding:6px 12px;font-size:13px}
+.hero{background:var(--cocoa);color:var(--cream);margin:16px 0;border-radius:6px 28px 6px 28px;padding:34px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(28px,4.5vw,46px);margin-bottom:10px}
+.hero p{max-width:46ch;opacity:.88;margin-bottom:16px}
+.hero .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero .tiles div{background:rgba(243,235,221,.1);border-radius:4px;padding:14px;cursor:pointer;font-weight:500}
+.hero .tiles div:hover{background:rgba(243,235,221,.2)}
+.hero .tiles small{display:block;opacity:.7;font-weight:400}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+.shop{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.filters{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px;position:sticky;top:70px}
+.filters h3{font-size:16px;margin-bottom:10px}
+.filters label{display:block;font-size:12px;font-weight:600;margin:12px 0 4px}
+.filters input,.filters select,.field input,.field select,.field textarea{width:100%;padding:8px;border:1px solid var(--line);background:#fff;border-radius:3px}
+.row{display:flex;gap:6px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw i{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw i.on{box-shadow:0 0 0 2px var(--brick)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{border-color:var(--brick)}
+.ph,.card img{aspect-ratio:1;width:100%;object-fit:cover;display:grid;place-items:center;font-size:54px}
+.card .in{padding:9px 10px 11px}
+.card h4{font:500 14px/1.3 var(--f2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.price{color:var(--brick);font-weight:700;font-size:16px;margin-top:4px}
+.meta{font-size:12px;opacity:.7;display:flex;justify-content:space-between}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--brick);color:var(--brick);padding:0 5px;border-radius:2px;margin-right:4px}
+.sold{opacity:.5}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:22px;margin:16px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.auth{max-width:420px;margin:40px auto}
+.tabs{display:flex;margin-bottom:16px;border-bottom:2px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;padding:10px;cursor:pointer;font-weight:600;opacity:.6}
+.tabs button.on{opacity:1;border-bottom:3px solid var(--brick);margin-bottom:-2px}
+.tailors{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tailor{background:#fff;border:1px solid var(--line);border-radius:4px 16px 4px 16px;padding:16px}
+.tailor h3{font-size:18px}
+.msg{padding:10px 12px;border-radius:3px;background:var(--sand);margin:10px 0;font-size:14px}
+.msg.err{background:#f3d6d2;color:var(--brick-d)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.st{font-weight:600;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--sand)}
+.st.confirmed{background:#d6e4cc;color:var(--ok)}.st.declined{background:#f3d6d2;color:var(--brick-d)}
+.ai-out{white-space:pre-line;background:#fff;border-left:4px solid var(--brick);padding:14px;margin-top:12px;border-radius:0 4px 4px 0}
+.detail img,.detail .ph{border-radius:4px;max-height:480px;aspect-ratio:1;width:100%;object-fit:cover;font-size:110px}
+footer{text-align:center;padding:30px;opacity:.6;font-size:13px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--cocoa);color:#fff;padding:10px 20px;border-radius:4px;z-index:50}
+@media(max-width:800px){.shop,.two,.hero{grid-template-columns:1fr}.filters{position:static}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="logo" onclick="go('shop')">semula</div>
+  <form class="search" id="sf" onsubmit="event.preventDefault();F.q=this.q.value;go('shop')"><input name="q" placeholder="Search dresses, sneakers, batik, bags…" aria-label="Search"><button>Search</button></form>
+  <nav id="nav"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer>Semula prototype · data is stored in your browser only · give clothes a second life</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOCS=['Bandar Seri Begawan','Gadong','Kuala Belait','Seria','Tutong','Jerudong'];
+const CATS=['Clothing','Shoes','Bags','Accessories'];
+const GLYPH={Clothing:'👗',Shoes:'👟',Bags:'👜',Accessories:'💍'};
+const COLORS={Black:'#2b2420',White:'#f5f1ea',Beige:'#d8c3a0',Brown:'#7a5337',Red:'#a3281e',Blue:'#3c5a7d',Green:'#5c7048',Pink:'#d99a9a'};
+const SIZES=['XS','S','M','L','XL','One size','36','37','38','39','40','41','42'];
+const DB={get(k,d){try{return JSON.parse(localStorage.getItem('sm_'+k))??d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('sm_'+k,JSON.stringify(v));return true}catch(e){toast('Storage full — try a smaller photo or delete old listings');return false}}};
+
+/* ---------- seed data ---------- */
+const SEED_P=[
+ ['Vintage denim jacket','Clothing',35,'M','Blue','Gadong','Good','Oversized 90s cut, sturdy stitching.'],
+ ['Floral batik shirt','Clothing',18,'L','Brown','Tutong','Good','Hand-printed batik, cotton, very breathable.'],
+ ['White linen dress','Clothing',28,'S','White','Bandar Seri Begawan','Like new','Worn once to a wedding.'],
+ ['Red knit cardigan','Clothing',22,'M','Red','Kuala Belait','Good','Soft wool blend, no pilling.'],
+ ['Leather loafers','Shoes',45,'40','Brown','Gadong','Good','Resoled last year, polished.'],
+ ['Canvas sneakers','Shoes',20,'38','White','Seria','Fair','Some wear on soles, great for daily use.'],
+ ['Structured tote bag','Bags',32,'One size','Beige','Jerudong','Like new','Fits a 14" laptop.'],
+ ['Mini crossbody bag','Bags',25,'One size','Red','Bandar Seri Begawan','Good','Brass hardware, adjustable strap.'],
+ ['Silk scarf','Accessories',12,'One size','Pink','Tutong','Like new','Square 90cm, hand rolled edges.'],
+ ['Pearl drop earrings','Accessories',9,'One size','White','Seria','Like new','Hypoallergenic posts.'],
+ ['Wide-leg trousers','Clothing',24,'L','Beige','Kuala Belait','Good','High waist, drapey fabric.'],
+ ['Black pleated skirt','Clothing',19,'S','Black','Gadong','Good','Midi length, elastic waist.']
+].map((a,i)=>({id:'p'+i,title:a[0],cat:a[1],price:a[2],size:a[3],color:a[4],loc:a[5],cond:a[6],desc:a[7],seller:'seller@demo.com',sname:'Aina Thrift',img:null,sold:false,t:i}));
+const TAILORS=[
+ {n:'Pn. Rohaya Tailoring',loc:'Gadong',sp:'Resizing, dress remake, baju kurung',ph:'6738880101',rate:'From B$8'},
+ {n:'Jalan Tailor House',loc:'Bandar Seri Begawan',sp:'Jeans & denim upcycling, bag making',ph:'6738880102',rate:'From B$12'},
+ {n:'Dayang Stitch Studio',loc:'Kuala Belait',sp:'Patchwork, quilts, kids clothing',ph:'6738880103',rate:'From B$10'},
+ {n:'Tutong Jahit Kreatif',loc:'Tutong',sp:'Batik reworks, cushion covers, scarves',ph:'6738880104',rate:'From B$6'},
+ {n:'Seria Alteration Corner',loc:'Seria',sp:'Hemming, zip repair, tops from dresses',ph:'6738880105',rate:'From B$5'},
+ {n:'Jerudong Atelier',loc:'Jerudong',sp:'Tailored blazers, restyling, embroidery',ph:'6738880106',rate:'From B$15'}];
+(function seed(){if(!DB.get('seeded')){DB.set('products',SEED_P);
+ DB.set('users',[{email:'customer@demo.com',pw:'demo123',name:'Demo Customer',role:'customer',loc:'Gadong'},{email:'seller@demo.com',pw:'demo123',name:'Aina Thrift',role:'seller',loc:'Gadong'}]);
+ DB.set('bookings',[]);DB.set('seeded',1)}})();
+
+/* ---------- state ---------- */
+let me=DB.get('me',null),F={q:'',cat:'',min:'',max:'',loc:'',size:'',color:'',sort:'new'},view='shop',arg=null,authTab='login',draftImg=null,sf={};
+const P=()=>DB.get('products',[]),B=()=>DB.get('bookings',[]),U=()=>DB.get('users',[]);
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+function go(v,a){if(!me&&v!=='login'){v='login'}view=v;arg=a;render();scrollTo(0,0)}
+
+/* ---------- shared bits ---------- */
+function pic(p){return p.img?`<img src="${p.img}" alt="${esc(p.title)}">`:`<div class="ph" style="background:${COLORS[p.color]||'#ddd'}33">${GLYPH[p.cat]||'👗'}</div>`}
+function card(p){return `<div class="card ${p.sold?'sold':''}" tabindex="0" onclick="go('item','${p.id}')" onkeydown="if(event.key==='Enter')go('item','${p.id}')">${pic(p)}<div class="in"><h4>${esc(p.title)}</h4>${p.sold?'<span class="tag">Sold</span>':''}<span class="tag">${esc(p.cond)}</span><div class="price">B$${p.price}</div><div class="meta"><span>${esc(p.loc)}</span><span>${esc(p.size)}</span></div></div></div>`}
+const opts=(a,sel,all)=>(all?`<option value="">${all}</option>`:'')+a.map(x=>`<option ${x===sel?'selected':''}>${x}</option>`).join('');
+
+/* ---------- nav ---------- */
+function renderNav(){
+ $('#sf').style.display=me?'flex':'none';
+ $('#nav').innerHTML=me?`<button class="${view==='shop'?'on':''}" onclick="go('shop')">Shop</button>
+ <button class="${view==='upcycle'?'on':''}" onclick="go('upcycle')">Upcycle</button>
+ <button class="${view==='stylist'?'on':''}" onclick="go('stylist')">AI stylist</button>
+ ${me.role==='seller'?`<button class="${view==='sell'?'on':''}" onclick="go('sell')">Sell</button>`:''}
+ <button class="${view==='account'?'on':''}" onclick="go('account')">${me.role==='seller'?'Dashboard':'My bookings'}</button>
+ <button onclick="logout()">Log out (${esc(me.name.split(' ')[0])})</button>`:'';
+}
+function logout(){me=null;DB.set('me',null);go('login')}
+
+/* ---------- views ---------- */
+function vAuth(){
+ return `<div class="auth panel"><h2 style="margin-bottom:6px">Welcome to semula</h2><p style="opacity:.8;margin-bottom:14px">Log in or create an account to buy, sell and upcycle preloved fashion.</p>
+ <div class="tabs"><button class="${authTab==='login'?'on':''}" onclick="authTab='login';render()">Log in</button><button class="${authTab==='reg'?'on':''}" onclick="authTab='reg';render()">Sign up</button></div>
+ <form onsubmit="doAuth(event)">
+ ${authTab==='reg'?`<div class="field"><label>Full name</label><input name="name" required></div>
+ <div class="field"><label>I want to</label><select name="role"><option value="customer">Buy & upcycle (customer)</option><option value="seller">Sell items (seller)</option></select></div>
+ <div class="field"><label>Your area</label><select name="loc">${opts(LOCS)}</select></div>`:''}
+ <div class="field"><label>Email</label><input name="email" type="email" required></div>
+ <div class="field"><label>Password</label><input name="pw" type="password" required minlength="6"></div>
+ <div id="aerr"></div><button class="btn" style="width:100%">${authTab==='login'?'Log in':'Create account'}</button></form>
+ <div class="msg" style="margin-top:16px">Demo logins (password <b>demo123</b>): customer@demo.com · seller@demo.com</div></div>`}
+function doAuth(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),us=U(),em=f.email.trim().toLowerCase();
+ const err=m=>$('#aerr').innerHTML=`<div class="msg err">${m}</div>`;
+ if(authTab==='reg'){if(us.some(u=>u.email===em))return err('That email already has an account. Log in instead.');
+  const u={email:em,pw:f.pw,name:f.name.trim(),role:f.role,loc:f.loc};us.push(u);DB.set('users',us);me=u}
+ else{const u=us.find(u=>u.email===em&&u.pw===f.pw);if(!u)return err('Email or password is incorrect.');me=u}
+ DB.set('me',me);go(me.role==='seller'&&authTab==='reg'?'sell':'shop')}
+
+function filtered(){let l=P().filter(p=>{
+ const q=F.q.toLowerCase();
+ return(!q||(p.title+p.desc+p.cat+p.color).toLowerCase().includes(q))&&(!F.cat||p.cat===F.cat)&&(!F.min||p.price>=+F.min)&&(!F.max||p.price<=+F.max)&&(!F.loc||p.loc===F.loc)&&(!F.size||p.size===F.size)&&(!F.color||p.color===F.color)});
+ return l.sort((a,b)=>F.sort==='lo'?a.price-b.price:F.sort==='hi'?b.price-a.price:b.t-a.t)}
+function setF(k,v){F[k]=v;render(true)}
+function vShop(){const l=filtered();
+ return `<div class="hero"><div><h1>Preloved style, second chances.</h1><p>Buy and sell secondhand fashion from people near you — or turn tired clothes into something new with a local tailor.</p><button class="btn" style="background:var(--cream);color:var(--cocoa)" onclick="go('upcycle')">Start upcycling</button></div>
+ <div class="tiles"><div onclick="setF('cat','Clothing')">👗 Clothing<small>Tops, dresses, bottoms</small></div><div onclick="setF('cat','Shoes')">👟 Shoes<small>Sneakers, loafers</small></div><div onclick="setF('cat','Bags')">👜 Bags<small>Totes, crossbody</small></div><div onclick="go('stylist')">✨ AI stylist<small>Outfits & remake ideas</small></div></div></div>
+ <div class="cats"><span class="chip ${!F.cat?'on':''}" onclick="setF('cat','')">All</span>${CATS.map(c=>`<span class="chip ${F.cat===c?'on':''}" onclick="setF('cat','${c}')">${c}</span>`).join('')}</div>
+ <div class="shop"><aside class="filters"><h3>Filters</h3>
+ <label>Price (B$)</label><div class="row"><input type="number" min="0" placeholder="Min" value="${F.min}" onchange="setF('min',this.value)"><input type="number" min="0" placeholder="Max" value="${F.max}" onchange="setF('max',this.value)"></div>
+ <label>Location</label><select onchange="setF('loc',this.value)">${opts(LOCS,F.loc,'Anywhere')}</select>
+ <label>Size</label><select onchange="setF('size',this.value)">${opts(SIZES,F.size,'Any size')}</select>
+ <label>Colour</label><div class="sw">${Object.entries(COLORS).map(([n,h])=>`<i title="${n}" tabindex="0" role="button" aria-label="${n}" class="${F.color===n?'on':''}" style="background:${h}" onclick="setF('color','${F.color===n?'':n}')"></i>`).join('')}</div>
+ <button class="btn alt sm" style="margin-top:16px;width:100%" onclick="F={q:'',cat:'',min:'',max:'',loc:'',size:'',color:'',sort:'new'};render()">Clear filters</button></aside>
+ <section><div class="bar"><b>${l.length} item${l.length===1?'':'s'}${F.q?` for “${esc(F.q)}”`:''}</b><select style="padding:6px;border:1px solid var(--line);background:#fff" onchange="setF('sort',this.value)"><option value="new" ${F.sort==='new'?'selected':''}>Newest</option><option value="lo" ${F.sort==='lo'?'selected':''}>Price: low to high</option><option value="hi" ${F.sort==='hi'?'selected':''}>Price: high to low</option></select></div>
+ ${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<div class="panel">No items match these filters. Try widening the price range or clearing the location.</div>'}</section></div>`}
+
+function vItem(){const p=P().find(x=>x.id===arg);if(!p)return'<div class="panel">Item not found.</div>';
+ const mine=p.seller===me.email;
+ return `<p style="margin:14px 0"><a href="#" onclick="event.preventDefault();go('shop')">← Back to shop</a></p>
+ <div class="panel two detail"><div>${pic(p)}</div><div><h2>${esc(p.title)}</h2><div class="price" style="font-size:28px;margin:8px 0">B$${p.price}</div>
+ <p><span class="tag">${esc(p.cond)}</span><span class="tag">${esc(p.cat)}</span><span class="tag">Size ${esc(p.size)}</span><span class="tag">${esc(p.color)}</span></p>
+ <p style="margin:12px 0">${esc(p.desc)}</p><p style="opacity:.75">Sold by <b>${esc(p.sname)}</b> · ${esc(p.loc)}</p>
+ ${p.sold?'<div class="msg">This item has been sold.</div>':mine?'<div class="msg">This is your listing.</div>':`
+ <form onsubmit="book(event,'${p.id}')" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h3 style="font-size:18px;margin-bottom:8px">Book this item</h3>
+ <div class="field"><label>Meet-up or pick-up date</label><input type="date" name="date" required min="${new Date().toISOString().slice(0,10)}"></div>
+ <div class="field"><label>Message to seller</label><input name="note" placeholder="e.g. Can we meet at Gadong mall?"></div>
+ <div class="row"><button class="btn">Book now</button><button type="button" class="btn alt" onclick="go('stylist',{item:'${esc(p.title)}'})">Style it with AI</button></div></form>`}</div></div>`}
+function book(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),p=P().find(x=>x.id===id),b=B();
+ b.push({id:'b'+Date.now(),type:'item',pid:id,title:p.title,price:p.price,buyer:me.email,bname:me.name,seller:p.seller,date:f.date,note:f.note,status:'pending'});DB.set('bookings',b);toast('Booked! The seller will confirm.');go('account')}
+
+function vUpcycle(){
+ return `<div class="panel"><h2>Give old clothes a new life</h2><p style="margin:6px 0 16px;max-width:60ch">Pick a local tailor, describe what you want made, and book a drop-off. Not sure what your item could become? <a href="#" onclick="event.preventDefault();go('stylist')">Ask the AI stylist</a>.</p>
+ <div class="two"><form onsubmit="bookTailor(event)"><h3 style="margin-bottom:10px">Request an upcycle</h3>
+ <div class="field"><label>Tailor</label><select name="t">${TAILORS.map((t,i)=>`<option value="${i}">${esc(t.n)} — ${esc(t.loc)}</option>`).join('')}</select></div>
+ <div class="field"><label>Item you have</label><input name="item" required placeholder="e.g. old jeans, batik sarong"></div>
+ <div class="field"><label>What you want it turned into</label><textarea name="idea" rows="3" required placeholder="e.g. a tote bag with the back pockets kept"></textarea></div>
+ <div class="field"><label>Drop-off date</label><input type="date" name="date" required min="${new Date().toISOString().slice(0,10)}"></div>
+ <button class="btn">Book tailor</button></form>
+ <div><h3 style="margin-bottom:10px">Popular transformations</h3><ul style="padding-left:18px;line-height:1.9"><li>Jeans → tote bag or denim skirt</li><li>Oversized shirt → fitted top or cropped vest</li><li>Long dress → two-piece set</li><li>Batik offcuts → scarf, pouch or cushion cover</li><li>Worn sweater → patchwork cardigan</li></ul></div></div></div>
+ <h2 style="margin:20px 0 10px">Local tailors</h2><div class="tailors">${TAILORS.map(t=>`<div class="tailor"><h3>${esc(t.n)}</h3><p style="opacity:.75">${esc(t.loc)}</p><p style="margin:8px 0">${esc(t.sp)}</p><p><b>${t.rate}</b></p>
+ <div class="row" style="margin-top:10px"><a class="btn sm" style="text-decoration:none" href="tel:+${t.ph}">Call +${t.ph}</a><a class="btn alt sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${t.ph}">WhatsApp</a></div></div>`).join('')}</div>`}
+function bookTailor(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),t=TAILORS[f.t],b=B();
+ b.push({id:'b'+Date.now(),type:'upcycle',title:`Upcycle: ${f.item}`,note:f.idea,buyer:me.email,bname:me.name,seller:'tailor:'+t.n,tailor:t.n,date:f.date,status:'pending'});DB.set('bookings',b);toast('Request sent to '+t.n);go('account')}
+
+/* ---------- AI stylist (rule-based, runs offline) ---------- */
+const KB=[
+ [/jean|denim/,{up:['Tote bag using the back pockets as outer pockets','Denim skirt or pinafore from the legs','Patchwork jacket panels with other denim','Phone pouch or cardholder from offcuts'],st:['Pair a denim piece with a white tee and loafers for an easy classic','Tone-on-tone blue denim looks sharp with a brown leather belt']}],
+ [/batik|sarong|songket/,{up:['Modern wrap skirt or A-line dress','Scarf, hijab square or tote lining','Cushion covers and table runner','Bow ties, hair scrunchies and pouches from offcuts'],st:['Batik shirt untucked over plain trousers for work-casual','Keep one patterned piece per outfit and let neutrals do the rest']}],
+ [/dress/,{up:['Cut at the waist for a skirt plus matching top','Shorten into a tunic worn over trousers','Add a belted waist or new sleeves for a fresh silhouette'],st:['Layer a denim jacket over it for day, add a scarf for evening','Sneakers dress it down; loafers dress it up']}],
+ [/shirt|blouse|top|tee|t-shirt/,{up:['Cropped or fitted version via side seams','Sleeveless vest or waistcoat','Tote bag, scrunchies or patch details','Use the buttons and cuffs as accents on another piece'],st:['Tuck into high-waist trousers with a belt','Wear open over a white tee as a light layer']}],
+ [/sweater|cardigan|knit|wool/,{up:['Cropped cardigan or vest','Cosy cushion cover or pet bed','Fingerless gloves and beanie from sleeves'],st:['Drape over shoulders with a slip skirt','Match knit colour to your bag for a clean look']}],
+ [/jacket|blazer|coat/,{up:['Sleeveless vest from removing sleeves','Add embroidery or patches to the back','Cropped jacket by shortening the hem'],st:['Blazer + tee + sneakers keeps it relaxed','Oversized jackets work best with slim bottoms']}],
+ [/skirt|trouser|pants/,{up:['Shorts or culottes from trousers','Skirt to wrap-style by adding ties','Bucket bag from the fabric'],st:['Pleated skirts pair with fitted knits','Wide-leg trousers with a tucked top and flat shoes']}],
+ [/scarf|silk/,{up:['Top tied at the shoulders','Bag handle wrap or hair ribbon','Framed wall art from a printed square'],st:['Tie on a bag strap for a pop of colour','Wear as a headband with a plain outfit']}],
+ [/bag|tote|purse/,{up:['Restrap with a longer crossbody strap','Add a lining or new zip','Turn into a pouch or cardholder if worn out'],st:['Match bag colour with shoes, not clothes','A structured bag lifts a basic outfit']}],
+ [/shoe|sneaker|loafer|boot/,{up:['Repaint or dye canvas sneakers','New laces, insoles or a resole','Use leather as keychain or bookmark pieces'],st:['White sneakers go with almost everything','Brown loafers suit cream, beige and red palettes']}]];
+function vStylist(){const pre=arg&&arg.item||'';
+ return `<div class="panel"><h2>AI styling assistant</h2><p style="margin:6px 0 14px">Tell me what you own or what you’re shopping for. I’ll suggest outfits and ways to remake it.</p>
+ <form onsubmit="ask(event)" class="two"><div><div class="field"><label>Item (e.g. “old jeans”, “red cardigan”)</label><input name="item" required value="${esc(pre)}"></div>
+ <div class="field"><label>Occasion</label><select name="occ"><option>Everyday</option><option>Work</option><option>Party</option><option>Hari Raya / festive</option><option>Date night</option></select></div>
+ <div class="field"><label>Goal</label><select name="goal"><option value="both">Styling + remake ideas</option><option value="style">Styling only</option><option value="up">Upcycle ideas only</option></select></div>
+ <button class="btn">Get ideas</button></div><div id="ai"><div class="msg">Ideas will appear here.</div></div></form></div>`}
+function ask(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),t=f.item.toLowerCase();
+ const hit=KB.find(k=>k[0].test(t)),d=hit?hit[1]:{up:['Ask a tailor to resize or reshape it','Combine with fabric from another piece for a patchwork look','Turn it into a tote bag, pouch or cushion cover'],st:['Build the outfit around one neutral and one accent colour','Add a belt or scarf to change the silhouette']};
+ const occ={Everyday:'Keep it relaxed: sneakers or flats, minimal jewellery.',Work:'Add structure: a blazer, loafers and a neat tote.','Party':'Go bolder: a red accent bag or earrings against a cream base.','Hari Raya / festive':'Pick a rich tone (brown, red, gold accents) and a tailored or batik piece.','Date night':'Soft fabrics, one statement accessory, comfortable shoes.'}[f.occ];
+ const cm=/red/.test(t)?'Red pairs well with cream, tan and black.':/beige|cream|white/.test(t)?'Neutral base: add brown leather or a red accent.':/black/.test(t)?'Black anchors any palette — lift it with a warm scarf or beige bag.':'Stick to 2–3 colours from a warm palette (cream, brown, red).';
+ let o=`Ideas for “${f.item}” · ${f.occ}\n`;
+ if(f.goal!=='up')o+=`\nStyling\n${d.st.map(x=>'• '+x).join('\n')}\n• ${occ}\n• ${cm}\n`;
+ if(f.goal!=='style')o+=`\nUpcycle ideas\n${d.up.map(x=>'• '+x).join('\n')}\n`;
+ const m=P().filter(p=>!p.sold&&(t.split(/\s+/).some(w=>w.length>3&&(p.title+p.color).toLowerCase().includes(w)))).slice(0,3);
+ $('#ai').innerHTML=`<div class="ai-out">${esc(o)}</div>`+(f.goal!=='style'?`<button type="button" class="btn alt sm" style="margin-top:10px" onclick="go('upcycle')">Find a tailor</button>`:'')+(m.length?`<h3 style="font-size:16px;margin:14px 0 8px">Similar items on semula</h3><div class="grid">${m.map(card).join('')}</div>`:'')}
+
+/* ---------- sell ---------- */
+function vSell(){if(me.role!=='seller')return'<div class="panel">Only seller accounts can list items.</div>';
+ return `<div class="panel"><h2>List an item</h2><form onsubmit="addP(event)" class="two" style="margin-top:14px"><div>
+ <div class="field"><label>Photo</label><input type="file" accept="image/*" onchange="photo(this)"><div id="prev" style="margin-top:8px"></div></div>
+ <div class="field"><label>Title</label><input name="title" required maxlength="60"></div>
+ <div class="field"><label>Description</label><textarea name="desc" rows="3"></textarea></div></div><div>
+ <div class="row"><div class="field" style="flex:1"><label>Category</label><select name="cat">${opts(CATS)}</select></div><div class="field" style="flex:1"><label>Price (B$)</label><input type="number" name="price" min="1" required></div></div>
+ <div class="row"><div class="field" style="flex:1"><label>Size</label><select name="size">${opts(SIZES)}</select></div><div class="field" style="flex:1"><label>Colour</label><select name="color">${opts(Object.keys(COLORS))}</select></div></div>
+ <div class="row"><div class="field" style="flex:1"><label>Location</label><select name="loc">${opts(LOCS,me.loc)}</select></div><div class="field" style="flex:1"><label>Condition</label><select name="cond">${opts(['Like new','Good','Fair'],'Good')}</select></div></div>
+ <button class="btn">Publish listing</button></div></form></div>`}
+function photo(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);draftImg=c.toDataURL('image/jpeg',.7);$('#prev').innerHTML=`<img src="${draftImg}" style="width:140px;border-radius:4px" alt="Preview">`};im.src=r.result};r.readAsDataURL(f)}
+function addP(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));f.price=+f.price;
+ const l=P();l.push({...f,id:'p'+Date.now(),seller:me.email,sname:me.name,img:draftImg,sold:false,t:Date.now()});
+ if(DB.set('products',l)){draftImg=null;toast('Listing published');go('account')}}
+
+/* ---------- account ---------- */
+function setB(id,s){const b=B();b.find(x=>x.id===id).status=s;DB.set('bookings',b);if(s==='confirmed'){const bk=b.find(x=>x.id===id);if(bk.pid){const l=P();l.find(p=>p.id===bk.pid).sold=true;DB.set('products',l)}}render()}
+function delP(id){DB.set('products',P().filter(p=>p.id!==id));render()}
+function vAccount(){const bs=B();
+ if(me.role==='seller'){const mine=P().filter(p=>p.seller===me.email),inc=bs.filter(b=>b.seller===me.email);
+  return `<div class="panel"><div class="bar"><h2>Seller dashboard</h2><button class="btn sm" onclick="go('sell')">+ New listing</button></div>
+  <h3 style="font-size:17px;margin:10px 0">Incoming bookings</h3>${inc.length?`<table><tr><th>Item</th><th>Buyer</th><th>Date</th><th>Note</th><th>Status</th><th></th></tr>${inc.map(b=>`<tr><td>${esc(b.title)}</td><td>${esc(b.bname)}</td><td>${esc(b.date)}</td><td>${esc(b.note||'—')}</td><td><span class="st ${b.status}">${b.status}</span></td><td>${b.status==='pending'?`<button class="btn sm" onclick="setB('${b.id}','confirmed')">Confirm</button> <button class="btn alt sm" onclick="setB('${b.id}','declined')">Decline</button>`:''}</td></tr>`).join('')}</table>`:'<div class="msg">No bookings yet. They’ll show up here when buyers book your items.</div>'}
+  <h3 style="font-size:17px;margin:22px 0 10px">Your listings (${mine.length})</h3>${mine.length?`<div class="grid">${mine.map(p=>`<div>${card(p)}<button class="btn alt sm" style="margin-top:6px;width:100%" onclick="delP('${p.id}')">Delete</button></div>`).join('')}</div>`:'<div class="msg">You haven’t listed anything yet.</div>'}</div>`}
+ const my=bs.filter(b=>b.buyer===me.email);
+ return `<div class="panel"><h2>My bookings</h2>${my.length?`<table><tr><th>Type</th><th>Details</th><th>Date</th><th>With</th><th>Status</th></tr>${my.map(b=>`<tr><td>${b.type==='upcycle'?'Upcycle':'Purchase'}</td><td>${esc(b.title)}${b.type==='upcycle'?`<br><small>${esc(b.note)}</small>`:` · B$${b.price}`}</td><td>${esc(b.date)}</td><td>${esc(b.tailor||b.seller)}</td><td><span class="st ${b.status}">${b.status}</span></td></tr>`).join('')}</table>`:'<div class="msg">Nothing booked yet. Browse the shop or book a tailor.</div>'}</div>`}
+
+/* ---------- render ---------- */
+function render(keepScroll){const y=scrollY;renderNav();
+ if(!me)view='login';
+ $('#app').innerHTML={login:vAuth,shop:vShop,item:vItem,upcycle:vUpcycle,stylist:vStylist,sell:vSell,account:vAccount}[view]();
+ if(keepScroll)scrollTo(0,y)}
+render();
+</script>
+</body>
+</html>
